@@ -1,0 +1,17 @@
+{
+  "name": "business-new-uds-site-crm",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page, lead quiz and cloud CRM for Бизнес по-новому | UDS",
+  "scripts": {
+    "dev": "netlify dev",
+    "start": "netlify dev"
+  },
+  "dependencies": {
+    "@netlify/database": "latest",
+    "@netlify/identity": "latest"
+  },
+  "devDependencies": {
+    "netlify-cli": "latest"
+  }
+}

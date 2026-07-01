@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CRM | Бизнес по-новому — UDS</title>
+  <meta name="description" content="Простая CRM для работы с лидами UDS: статусы, контакты, задачи, воронка и карточки клиентов." />
+  <meta name="theme-color" content="#081017" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/crm.css" />
+</head>
+<body class="crm-page">
+  <section class="crm-login-screen" data-crm-login-screen>
+    <div class="crm-login-card">
+      <div class="eyebrow"><span class="dot"></span> Защищённый вход</div>
+      <h1>Вход в CRM</h1>
+      <p>База лидов доступна только авторизованным пользователям. Войдите по email и паролю через Netlify Identity.</p>
+      <div class="crm-login-actions">
+        <button class="btn btn-primary" type="button" data-crm-login>Войти по email и паролю</button>
+        <a class="btn btn-dark" href="index.html">На главную</a>
+      </div>
+      <p class="crm-login-note">Доступ выдаётся через Netlify: Project configuration → Identity → Invite users.</p>
+    </div>
+  </section>
+  <header class="crm-topbar">
+    <div class="crm-topbar__brand">
+      <a class="brand" href="index.html" aria-label="На главную страницу">
+        <span class="logo">UDS</span>
+        <span>Бизнес по-новому</span>
+      </a>
+      <span class="crm-topbar__badge">CRM</span>
+    </div>
+
+    <div class="crm-topbar__actions">
+      <button class="btn btn-dark crm-mobile-filter" type="button" data-open-filters>Фильтры</button>
+      <button class="btn btn-dark" type="button" data-export-csv>Экспорт CSV</button>
+      <button class="btn btn-primary" type="button" data-open-lead-modal>+ Новый лид</button>
+      <button class="btn btn-dark" type="button" data-crm-logout>Выйти</button>
+    </div>
+  </header>
+
+  <main class="crm-shell">
+    <aside class="crm-sidebar" aria-label="Разделы CRM">
+      <div class="crm-sidebar__section">
+        <div class="crm-sidebar__title">Рабочая область</div>
+        <a class="crm-sidebar__link is-active" href="#dashboard">Дашборд</a>
+        <a class="crm-sidebar__link" href="#pipeline">Воронка</a>
+        <a class="crm-sidebar__link" href="#leads">Лиды</a>
+      </div>
+
+      <div class="crm-sidebar__section">
+        <div class="crm-sidebar__title">Быстрый фокус</div>
+        <button class="crm-sidebar__link" type="button" data-quick-filter="hot">Горячие лиды</button>
+        <button class="crm-sidebar__link" type="button" data-quick-filter="today">Задачи сегодня</button>
+        <button class="crm-sidebar__link" type="button" data-quick-filter="noContact">Без связи</button>
+      </div>
+
+      <div class="crm-sidebar__hint">
+        <b>Облачная версия</b>
+        <span>Данные хранятся в облачной Netlify Database и доступны с телефона, ПК и других устройств после входа.</span>
+      </div>
+    </aside>
+
+    <section class="crm-content">
+      <div class="crm-hero" id="dashboard">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Лиды · Демонстрации · Статусы · Задачи</div>
+          <h1>CRM для заявок UDS</h1>
+          <p class="lead">Собирайте основные данные клиента, фиксируйте статус лида, ближайшее действие и историю контакта. Интерфейс адаптирован под ПК и телефон.</p>
+        </div>
+        <div class="crm-hero__panel">
+          <span>Сегодня в работе</span>
+          <strong data-today-count>0</strong>
+          <p>лидов с ближайшим действием на сегодня или просроченной задачей</p>
+        </div>
+      </div>
+
+      <section class="crm-stats" aria-label="Сводка по лидам">
+        <article class="crm-stat-card">
+          <span>Всего лидов</span>
+          <strong data-stat="total">0</strong>
+        </article>
+        <article class="crm-stat-card">
+          <span>Горячие</span>
+          <strong data-stat="hot">0</strong>
+        </article>
+        <article class="crm-stat-card">
+          <span>Демо назначено</span>
+          <strong data-stat="demo">0</strong>
+        </article>
+        <article class="crm-stat-card">
+          <span>В оплате/внедрении</span>
+          <strong data-stat="money">0</strong>
+        </article>
+      </section>
+
+      <section class="crm-panel" data-filter-panel>
+        <div class="crm-panel__head">
+          <div>
+            <div class="kicker">Поиск и фильтрация</div>
+            <h2>Рабочая база лидов</h2>
+          </div>
+          <button class="crm-panel__close" type="button" data-close-filters aria-label="Закрыть фильтры">×</button>
+        </div>
+
+        <div class="crm-toolbar">
+          <label class="crm-field crm-field--wide">
+            <span>Поиск</span>
+            <input type="search" data-search placeholder="Имя, Telegram, ниша, комментарий" />
+          </label>
+
+          <label class="crm-field">
+            <span>Статус</span>
+            <select data-filter-status>
+              <option value="all">Все статусы</option>
+              <option value="new">Новая заявка</option>
+              <option value="contact">Нужно связаться</option>
+              <option value="demo_scheduled">Демо назначено</option>
+              <option value="demo_done">Демо проведено</option>
+              <option value="trial">Триал</option>
+              <option value="payment">Оплата</option>
+              <option value="implementation">Внедрение</option>
+              <option value="paused">Отложили</option>
+              <option value="lost">Отказ</option>
+            </select>
+          </label>
+
+          <label class="crm-field">
+            <span>Приоритет</span>
+            <select data-filter-priority>
+              <option value="all">Любой</option>
+              <option value="hot">Горячий</option>
+              <option value="warm">Тёплый</option>
+              <option value="cold">Холодный</option>
+            </select>
+          </label>
+
+          <label class="crm-field">
+            <span>Источник</span>
+            <select data-filter-source>
+              <option value="all">Любой</option>
+              <option value="site">Сайт</option>
+              <option value="telegram">Telegram</option>
+              <option value="ozon_chat">Чаты Ozon</option>
+              <option value="partner">Партнёр</option>
+              <option value="manual">Вручную</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="crm-pipeline" id="pipeline" aria-label="Воронка продаж">
+        <div class="section-head crm-section-head">
+          <div>
+            <div class="kicker">Воронка</div>
+            <h2>Статусы лида</h2>
+          </div>
+          <p class="section-note">Клик по статусу в карточке переводит лида на следующий этап. Для точного изменения откройте карточку клиента.</p>
+        </div>
+        <div class="crm-kanban" data-kanban></div>
+      </section>
+
+      <section class="crm-leads" id="leads">
+        <div class="section-head crm-section-head">
+          <div>
+            <div class="kicker">Список</div>
+            <h2>Клиенты в работе</h2>
+          </div>
+          <p class="section-note" data-result-count>0 лидов</p>
+        </div>
+
+        <div class="crm-table-wrap">
+          <table class="crm-table">
+            <thead>
+              <tr>
+                <th>Клиент</th>
+                <th>Магазин / ниша</th>
+                <th>Экономика</th>
+                <th>Статус</th>
+                <th>Следующее действие</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody data-leads-table></tbody>
+          </table>
+        </div>
+
+        <div class="crm-card-list" data-leads-cards></div>
+        <div class="crm-empty" data-empty-state hidden>
+          <strong>Лиды не найдены</strong>
+          <span>Попробуйте сбросить фильтры или добавить нового клиента.</span>
+          <button class="btn btn-primary" type="button" data-open-lead-modal>Добавить лида</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <dialog class="crm-modal" data-lead-modal>
+    <form class="crm-modal__body" method="dialog" data-lead-form>
+      <div class="crm-modal__head">
+        <div>
+          <div class="kicker">Карточка клиента</div>
+          <h2 data-modal-title>Новый лид</h2>
+        </div>
+        <button class="crm-modal__close" type="button" data-close-lead-modal aria-label="Закрыть">×</button>
+      </div>
+
+      <input type="hidden" name="id" />
+
+      <div class="crm-form-grid">
+        <label class="crm-field">
+          <span>Имя клиента *</span>
+          <input name="name" type="text" placeholder="Например: Алексей" required />
+        </label>
+
+        <label class="crm-field">
+          <span>Telegram / контакт *</span>
+          <input name="contact" type="text" placeholder="@username или телефон" required />
+        </label>
+
+        <label class="crm-field">
+          <span>Название магазина</span>
+          <input name="company" type="text" placeholder="Например: StoreMarket" />
+        </label>
+
+        <label class="crm-field">
+          <span>Категория товара</span>
+          <input name="category" type="text" placeholder="Косметика, одежда, аксессуары" />
+        </label>
+
+        <label class="crm-field">
+          <span>Где продаёт</span>
+          <select name="marketplace">
+            <option value="Ozon">Ozon</option>
+            <option value="Ozon + Wildberries">Ozon + Wildberries</option>
+            <option value="Ozon + сайт/соцсети">Ozon + сайт/соцсети</option>
+            <option value="Пока не продаю на маркетплейсах">Пока не продаю на маркетплейсах</option>
+          </select>
+        </label>
+
+        <label class="crm-field">
+          <span>Источник</span>
+          <select name="source">
+            <option value="site">Сайт</option>
+            <option value="telegram">Telegram</option>
+            <option value="ozon_chat">Чаты Ozon</option>
+            <option value="partner">Партнёр</option>
+            <option value="manual">Вручную</option>
+          </select>
+        </label>
+
+        <label class="crm-field">
+          <span>Заказов в месяц</span>
+          <input name="monthlyOrders" type="number" min="0" step="10" placeholder="300" />
+        </label>
+
+        <label class="crm-field">
+          <span>Средний чек, ₽</span>
+          <input name="avgCheck" type="number" min="0" step="100" placeholder="1800" />
+        </label>
+
+        <label class="crm-field">
+          <span>Статус лида</span>
+          <select name="status">
+            <option value="new">Новая заявка</option>
+            <option value="contact">Нужно связаться</option>
+            <option value="demo_scheduled">Демо назначено</option>
+            <option value="demo_done">Демо проведено</option>
+            <option value="trial">Триал</option>
+            <option value="payment">Оплата</option>
+            <option value="implementation">Внедрение</option>
+            <option value="paused">Отложили</option>
+            <option value="lost">Отказ</option>
+          </select>
+        </label>
+
+        <label class="crm-field">
+          <span>Приоритет</span>
+          <select name="priority">
+            <option value="hot">Горячий</option>
+            <option value="warm" selected>Тёплый</option>
+            <option value="cold">Холодный</option>
+          </select>
+        </label>
+
+        <label class="crm-field">
+          <span>Следующее действие</span>
+          <input name="nextAction" type="text" placeholder="Позвонить / назначить Zoom" />
+        </label>
+
+        <label class="crm-field">
+          <span>Дата действия</span>
+          <input name="nextActionAt" type="date" />
+        </label>
+
+        <label class="crm-field crm-field--full">
+          <span>Комментарий</span>
+          <textarea name="notes" rows="4" placeholder="Боли, возражения, что обещали отправить, что важно проверить на демо"></textarea>
+        </label>
+      </div>
+
+      <div class="crm-modal__footer">
+        <button class="btn btn-dark" type="button" data-delete-lead hidden>Удалить</button>
+        <div class="crm-modal__footer-actions">
+          <button class="btn btn-dark" type="button" data-close-lead-modal>Отмена</button>
+          <button class="btn btn-primary" type="submit">Сохранить</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="crm-toast" data-toast hidden></div>
+
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <script src="assets/js/crm.js"></script>
+</body>
+</html>

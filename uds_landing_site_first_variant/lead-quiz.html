@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Анкета для демо | Бизнес по-новому | UDS</title>
+  <meta name="description" content="Короткая анкета перед демонстрацией UDS для брендов: категория, оборот, средний чек, повторные заказы и контакт для связи." />
+  <meta property="og:title" content="Анкета для демо UDS" />
+  <meta property="og:description" content="Ответьте на несколько вопросов, чтобы мы подготовили демонстрацию под ваш магазин." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0b1117" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="Бизнес по-новому | UDS">
+        <span class="logo">UDS</span>
+        <span>Бизнес по-новому</span>
+      </a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="index.html#benefits">Преимущества</a>
+        <a href="index.html#ozon">Для Ozon</a>
+        <a href="index.html#launch">Запуск</a>
+        <a href="index.html#price">Тариф</a>
+        <a href="index.html#faq">Вопросы</a>
+      </nav>
+      <a class="btn btn-primary" href="#quiz-form">Заполнить анкету</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="quiz-hero">
+      <div class="container quiz-hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Анкета перед демо · 2 минуты</div>
+          <h1><span class="gradient-text">Расскажите о магазине</span> — подготовим демонстрацию под вашу ситуацию</h1>
+          <p class="lead">Ответы помогут сразу понять категорию товара, текущую экономику, повторяемость покупок и сценарий, через который можно переводить клиентов из Ozon в собственный канал UDS.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#quiz-form">Перейти к вопросам</a>
+            <a class="btn btn-dark" href="index.html">Вернуться на главную</a>
+          </div>
+          <div class="microcopy">После заполнения заявка автоматически попадёт в CRM. Дополнительно можно будет скопировать текст и написать нам в Telegram.</div>
+        </div>
+
+        <aside class="quiz-summary-card" aria-label="Что узнаем из анкеты">
+          <div class="kicker">Что даст анкета</div>
+          <h2>Сразу поймём, есть ли потенциал для UDS</h2>
+          <ul class="checklist quiz-checklist">
+            <li><span class="mark">1</span><span>Какая у вас категория и насколько она подходит под повторные продажи.</span></li>
+            <li><span class="mark">2</span><span>Сколько заказов и какой средний чек сейчас даёт маркетплейс.</span></li>
+            <li><span class="mark">3</span><span>Какая главная задача: база, комиссии, CRM, удержание или допродажи.</span></li>
+            <li><span class="mark">4</span><span>Куда отправить демо и с кем связаться для Zoom.</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="quiz-section" id="quiz-form">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Короткий опросник</div>
+            <h2>Основная информация о клиенте</h2>
+          </div>
+          <p class="section-note">Поля можно адаптировать под вашу воронку: добавить ИНН, нишу, ссылку на карточку или удобное время для связи.</p>
+        </div>
+
+        <form class="lead-form" data-lead-form>
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Имя</label>
+              <input id="name" name="name" type="text" placeholder="Например, Алексей" required />
+            </div>
+
+            <div class="field">
+              <label for="contact">Контакт для связи</label>
+              <input id="contact" name="contact" type="text" placeholder="Telegram, телефон или email" required />
+            </div>
+
+            <div class="field">
+              <label for="marketplace">Где сейчас продаёте</label>
+              <select id="marketplace" name="marketplace" required>
+                <option value="" selected disabled>Выберите вариант</option>
+                <option>Ozon</option>
+                <option>Ozon + Wildberries</option>
+                <option>Ozon + свой сайт/соцсети</option>
+                <option>Пока не продаю на маркетплейсах</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="category">Категория товара</label>
+              <input id="category" name="category" type="text" placeholder="Например, косметика, одежда, товары для дома" required />
+            </div>
+
+            <div class="field form-grid-wide">
+              <label for="store">Ссылка на магазин или карточку</label>
+              <input id="store" name="store" type="url" placeholder="https://www.ozon.ru/seller/..." />
+            </div>
+
+            <div class="field">
+              <label for="ordersMonthly">Заказов в месяц</label>
+              <select id="ordersMonthly" name="ordersMonthly" required>
+                <option value="" selected disabled>Выберите диапазон</option>
+                <option>До 100</option>
+                <option>100–300</option>
+                <option>300–1000</option>
+                <option>1000+</option>
+                <option>Пока сложно оценить</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="averageCheck">Средний чек</label>
+              <select id="averageCheck" name="averageCheck" required>
+                <option value="" selected disabled>Выберите диапазон</option>
+                <option>До 1 000 ₽</option>
+                <option>1 000–3 000 ₽</option>
+                <option>3 000–7 000 ₽</option>
+                <option>7 000 ₽+</option>
+                <option>Пока сложно оценить</option>
+              </select>
+            </div>
+
+            <fieldset class="choice-group form-grid-wide">
+              <legend>Что для вас сейчас важнее всего?</legend>
+              <label><input type="checkbox" name="goals" value="Собирать клиентскую базу" /> Собирать клиентскую базу</label>
+              <label><input type="checkbox" name="goals" value="Увеличить повторные продажи" /> Увеличить повторные продажи</label>
+              <label><input type="checkbox" name="goals" value="Снизить зависимость от комиссий" /> Снизить зависимость от комиссий</label>
+              <label><input type="checkbox" name="goals" value="Настроить CRM и рассылки" /> Настроить CRM и рассылки</label>
+            </fieldset>
+
+            <fieldset class="choice-group form-grid-wide">
+              <legend>Есть ли у товара повторные покупки?</legend>
+              <label><input type="radio" name="repeatPurchase" value="Да, покупают регулярно" required /> Да, покупают регулярно</label>
+              <label><input type="radio" name="repeatPurchase" value="Иногда, зависит от товара" /> Иногда, зависит от товара</label>
+              <label><input type="radio" name="repeatPurchase" value="Скорее разовая покупка" /> Скорее разовая покупка</label>
+              <label><input type="radio" name="repeatPurchase" value="Пока не знаю" /> Пока не знаю</label>
+            </fieldset>
+
+            <div class="field form-grid-wide">
+              <label for="comment">Комментарий или главный вопрос</label>
+              <textarea id="comment" name="comment" rows="5" placeholder="Например: хочу понять, как переводить покупателей из упаковки в Telegram и считать выгоду"></textarea>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <button class="btn btn-primary" type="submit">Отправить заявку</button>
+            <p class="microcopy">После отправки заявка появится в CRM, а нам придёт уведомление.</p>
+          </div>
+        </form>
+
+        <div class="form-result" data-form-result hidden>
+          <div>
+            <div class="kicker">Заявка готова</div>
+            <h2 data-result-title>Заявка отправлена</h2>
+            <p class="section-note" data-result-text>Мы получили заявку, она уже появилась в CRM. Если хотите ускорить связь, можете дополнительно написать нам в Telegram.</p>
+          </div>
+          <textarea class="result-message" data-result-message rows="12" readonly></textarea>
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" data-copy-lead>Скопировать заявку</button>
+            <a class="btn btn-dark" href="https://t.me/newbusinessuds" target="_blank" rel="noreferrer">Открыть Telegram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> Бизнес по-новому | UDS</div>
+      <div>Telegram: <a href="https://t.me/newbusinessuds" target="_blank" rel="noreferrer">@newbusinessuds</a></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
